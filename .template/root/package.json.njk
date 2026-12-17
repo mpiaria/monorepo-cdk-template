@@ -1,0 +1,17 @@
+{
+  "name": "{{ config.name }}",
+  "version": "{{ config.version }}",
+  "private": true,
+  "description": "{{ config.description }}",
+  "scripts": {
+    "build": "pnpm -r --if-present run build",
+    "test": "pnpm -r --if-present run test",
+    "new": "node scripts/new-package.mjs",
+    "render": "node scripts/render.mjs"
+  },
+  "devDependencies": {
+    "js-yaml": "4.1.0",
+    "nunjucks": "3.2.4"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

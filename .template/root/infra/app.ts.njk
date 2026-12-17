@@ -1,0 +1,26 @@
+#!/usr/bin/env node
+import * as cdk from 'aws-cdk-lib/core';
+{% for pkg in packages %}{% if pkg.type == 'service' %}import { {{ pkg.name | pascal }}Stack } from './lib/{{ pkg.name }}-stack';{% endif %}{% endfor %}
+const app = new cdk.App();
+
+// The environment label (from `appEnvironment` in cdk.json / --context).
+// NOTE: deliberately not named `environment` — that key would shadow CDK's
+// account/region environment specification.
+const appEnvironment = app.node.tryGetContext('appEnvironment') ?? 'dev';
+{% for pkg in packages %}{% if pkg.type == 'service' %}
+// {{ pkg.description }}
+new {{ pkg.name | pascal }}Stack(app, '{{ pkg.name | pascal }}Stack', {
+  appEnvironment,
+  /* If you don't specify 'env', this stack is environment-agnostic:
+   * account/region-dependent features and context lookups will not work,
+   * but a single synthesized template can be deployed anywhere.
+   *
+   * Uncomment to specialize for the current CLI configuration:
+   * env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: process.env.CDK_DEFAULT_REGION },
+   * or for a fixed account/region:
+   * env: { account: '123456789012', region: 'us-east-1' },
+   * see https://docs.aws.amazon.com/cdk/latest/guide/environments.html */
+});
+{% endif %}{% endfor %}
+
+app.synth();

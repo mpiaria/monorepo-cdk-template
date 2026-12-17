@@ -1,0 +1,29 @@
+# template.yaml — the source of truth for the generated monorepo.
+#
+# Edit this file, then run `pnpm render`. List-driven root files
+# (tsconfig.json, README.md, infra/app.ts, infra/test/app.test.ts) are
+# re-rendered from `packages` whenever a package is added via `pnpm new`.
+#
+# Package types:
+#   lib      -> packages/<name>                    (TypeScript library)
+#   service  -> apps/<name> + infra/lib/<name>-stack.ts   (service code + CDK stack)
+
+name: your-monorepo
+description: A pnpm + TypeScript + AWS CDK monorepo
+version: 0.1.0
+
+# Label applied to stacks via the `appEnvironment` context key in infra/cdk.json.
+# (Deliberately not named `environment`: that key would shadow CDK's
+# account/region environment specification.)
+environment: dev
+
+packages:
+  - name: shared
+    type: lib
+    description: Shared utilities used across the monorepo
+
+  - name: main
+    type: service
+    description: Main service (Fargate + ALB)
+    deps:
+      - shared

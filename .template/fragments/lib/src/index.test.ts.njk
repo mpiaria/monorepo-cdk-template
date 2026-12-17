@@ -1,0 +1,5 @@
+import { hello } from './index';
+
+test('hello greets the given name', () => {
+  expect(hello('world')).toBe(`hello from {{ name }}: world`);
+});

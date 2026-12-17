@@ -1,0 +1,58 @@
+import * as cdk from 'aws-cdk-lib/core';
+import { Vpc } from 'aws-cdk-lib/aws-ec2';
+import { Cluster, ContainerImage } from 'aws-cdk-lib/aws-ecs';
+import { ApplicationLoadBalancedFargateService } from 'aws-cdk-lib/aws-ecs-patterns';
+import { Construct } from 'constructs';
+
+export interface {{ name | pascal }}StackProps extends cdk.StackProps {
+  /** Environment label from the `appEnvironment` context key (NOT `environment`,
+   * which would shadow CDK's account/region spec). */
+  appEnvironment: string;
+}
+
+export class {{ name | pascal }}Stack extends cdk.Stack {
+  readonly vpc: Vpc;
+  readonly cluster: Cluster;
+
+  constructor(scope: Construct, id: string, props: {{ name | pascal }}StackProps) {
+    super(scope, id, props);
+
+    // NOTE: intentionally stored as `appEnv`, not `environment` — a Stack field
+    // named `environment` shadows CDK's built-in account/region spec and breaks
+    // synth with "Unable to parse environment specification".
+    const appEnv = props.appEnvironment;
+
+    this.vpc = new Vpc(this, 'Vpc', {
+      maxAzs: 2,
+      natGateways: 1
+    });
+
+    this.cluster = new Cluster(this, 'Cluster', {
+      vpc: this.vpc
+    });
+
+    const service = new ApplicationLoadBalancedFargateService(this, 'Service', {
+      cluster: this.cluster,
+      cpu: 256,
+      memoryLimitMiB: 512,
+      minHealthyPercent: 100,
+      circuitBreaker: {
+        rollback: true
+      },
+      taskImageOptions: {
+        image: ContainerImage.fromRegistry('public.ecr.aws/nginx/nginx:1.27'),
+        containerPort: 80
+      }
+    });
+
+    new cdk.CfnOutput(this, 'LoadBalancerDnsName', {
+      value: service.loadBalancer.loadBalancerDnsName,
+      description: 'ALB DNS name'
+    });
+
+    new cdk.CfnOutput(this, 'Environment', {
+      value: appEnv,
+      description: 'Environment label (from the appEnvironment context key)'
+    });
+  }
+}

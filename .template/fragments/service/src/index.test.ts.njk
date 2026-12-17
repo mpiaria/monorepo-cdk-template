@@ -1,0 +1,5 @@
+import { healthCheck } from './index';
+
+test('healthCheck reports ok', () => {
+  expect(healthCheck()).toBe('ok');
+});

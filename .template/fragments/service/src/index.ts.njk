@@ -1,0 +1,16 @@
+{% if 'shared' in deps %}import { VERSION } from 'shared';
+{% endif %}/**
+ * {{ name }} — {{ description }}
+ */
+
+export function healthCheck(): string {
+  return 'ok';
+}
+
+export async function main(): Promise<void> {
+  console.log(`hello from {{ name }}`);
+  console.log('health:', healthCheck());
+{% if 'shared' in deps %}
+  console.log('shared library version:', VERSION);
+{% endif %}
+}

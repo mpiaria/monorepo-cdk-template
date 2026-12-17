@@ -1,0 +1,14 @@
+{
+  "name": "monorepo-cdk-template",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub template: a pnpm + TypeScript + AWS CDK monorepo, rendered from Nunjucks",
+  "scripts": {
+    "validate": "node validate.mjs"
+  },
+  "devDependencies": {
+    "js-yaml": "4.1.0",
+    "nunjucks": "3.2.4"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

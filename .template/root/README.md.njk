@@ -1,0 +1,57 @@
+# {{ config.name }}
+
+{{ config.description }}
+
+## Stack
+
+- [pnpm](https://pnpm.io) workspaces
+- [TypeScript](https://www.typescriptlang.org)
+- [AWS CDK](https://docs.aws.amazon.com/cdk/latest/guide/home.html) (pinned: `aws-cdk-lib` 2.279.0 / `aws-cdk` 2.1151.0 — bump both together)
+- [Nunjucks](https://nunjucks.io) for package scaffolding (`pnpm new`)
+
+## Layout
+
+| Path | Type | Description |
+| --- | --- | --- |
+{% for pkg in packages %}
+| `{{ 'packages' if pkg.type == 'lib' else 'apps' }}/{{ pkg.name }}/` | {{ pkg.type }} | {{ pkg.description }} |
+{% endfor %}
+| `infra/` | CDK app | One stack per `service` package (`infra/lib/<name>-stack.ts`) |
+
+## Commands
+
+```sh
+pnpm install                 # install all workspace dependencies
+pnpm build                   # type-check every package + infra
+pnpm test                    # run jest unit tests
+cd infra && pnpm exec cdk synth   # synthesize CloudFormation templates
+cd infra && pnpm exec cdk diff    # compare against the deployed stack
+cd infra && pnpm exec cdk deploy  # deploy (ask before running!)
+```
+
+## Adding packages
+
+```sh
+pnpm new <lib|service> <name> [--description "…"] [--deps other,more]
+```
+
+This appends the package to `template.yaml`, renders its fragment
+(`packages/<name>` or `apps/<name>` + CDK stack for services), and
+re-renders the list-driven root files: `infra/app.ts`, `infra/test/app.test.ts`,
+`tsconfig.json`, and this `README.md`. Run `pnpm install` afterwards to link
+the new workspace package.
+
+## CDK notes
+
+- The environment label comes from the `appEnvironment` key in
+  `infra/cdk.json` → `App.node.tryGetContext('appEnvironment')` → each stack's
+  `appEnvironment` prop. It is deliberately **not** named `environment`, which
+  would shadow CDK's account/region environment specification.
+- Synthesis without `CDK_DEFAULT_ACCOUNT` set (e.g. in CI) is *token mode*:
+  stacks stay environment-agnostic, so no AWS calls or credentials are needed.
+
+## From the template
+
+This repo was generated from the `monorepo-cdk-template` GitHub template. The
+scaffolding (`.template/`, `scripts/`, `template.yaml`) is bundled here so
+`pnpm new` keeps working; delete it if you outgrow it.

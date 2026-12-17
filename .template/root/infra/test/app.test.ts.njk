@@ -1,0 +1,19 @@
+import * as cdk from 'aws-cdk-lib/core';
+import { Template } from 'aws-cdk-lib/assertions';
+{% for pkg in packages %}{% if pkg.type == 'service' %}import { {{ pkg.name | pascal }}Stack } from '../lib/{{ pkg.name }}-stack';
+{% endif %}{% endfor %}
+{% for pkg in packages %}{% if pkg.type == 'service' %}
+test('{{ pkg.name | pascal }}Stack synthesizes', () => {
+  const app = new cdk.App({ context: { appEnvironment: 'dev' } });
+  // WHEN
+  const stack = new {{ pkg.name | pascal }}Stack(app, '{{ pkg.name | pascal }}Stack', {
+    appEnvironment: 'dev'
+  });
+  // THEN
+  const template = Template.fromStack(stack);
+
+  template.hasResourceProperties('AWS::EC2::VPC', {
+    CidrBlock: '10.0.0.0/16'
+  });
+});
+{% endif %}{% endfor %}
