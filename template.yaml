@@ -1,7 +1,7 @@
 # template.yaml — the source of truth for the generated monorepo.
 #
 # Edit this file, then run `pnpm render`. List-driven root files
-# (tsconfig.json, README.md, infra/app.ts, infra/test/app.test.ts) are
+# (tsconfig.json, README.md, infra/bin/app.ts, infra/test/app.test.ts) are
 # re-rendered from `packages` whenever a package is added via `pnpm new`.
 #
 # Package types:

@@ -37,7 +37,7 @@ pnpm new <lib|service> <name> [--description "…"] [--deps other,more]
 
 This appends the package to `template.yaml`, renders its fragment
 (`packages/<name>` or `apps/<name>` + CDK stack for services), and
-re-renders the list-driven root files: `infra/app.ts`, `infra/test/app.test.ts`,
+re-renders the list-driven root files: `infra/bin/app.ts`, `infra/test/app.test.ts`,
 `tsconfig.json`, and this `README.md`. Run `pnpm install` afterwards to link
 the new workspace package.
 

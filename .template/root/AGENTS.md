@@ -1,17 +1,17 @@
 # AGENTS.md
 
 This is a pnpm + TypeScript monorepo. Infrastructure is defined with AWS CDK
-in TypeScript: the app entry point is `infra/app.ts` (creates the `App`), each
+in TypeScript: the app entry point is `infra/bin/app.ts` (creates the `App`), each
 service's stack is `infra/lib/<name>-stack.ts`, and `infra/cdk.json` tells the
 CDK Toolkit how to run the app.
 
 - `packages/<name>/` — shared TypeScript libraries (consumed via `workspace:*`)
 - `apps/<name>/` — service source code
-- `infra/` — the CDK app; `app.ts` instantiates one stack per `service`
+- `infra/` — the CDK app; `bin/app.ts` instantiates one stack per `service`
 
 Packages are scaffolded from `template.yaml` + the `.template/` tree:
 `pnpm new <lib|service> <name>` appends the package and re-renders the
-list-driven root files (`infra/app.ts`, `infra/test/app.test.ts`,
+list-driven root files (`infra/bin/app.ts`, `infra/test/app.test.ts`,
 `tsconfig.json`, `README.md`).
 
 ## Read the construct library docs before writing code

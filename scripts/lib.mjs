@@ -204,7 +204,7 @@ export function renderRepo(repoRoot, config, templateDir, { bundle = false } = {
     if (pkg.type === 'service') {
       // __name__ in the FILENAME is the lowercase package name so the rendered
       // file (infra/lib/main-stack.ts) matches the import specifier in
-      // app.ts ('./lib/main-stack') — case matters on Linux. The class name
+      // app.ts ('../lib/main-stack') — case matters on Linux. The class name
       // inside the file is PascalCased via the `{{ name | pascal }}` filter.
       const infraDest = path.join(repoRoot, 'infra');
       written.push(
