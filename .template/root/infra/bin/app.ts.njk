@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import * as cdk from 'aws-cdk-lib/core';
-{% for pkg in packages %}{% if pkg.type == 'service' %}import { {{ pkg.name | pascal }}Stack } from './lib/{{ pkg.name }}-stack';{% endif %}{% endfor %}
+{% for pkg in packages %}{% if pkg.type == 'service' %}import { {{ pkg.name | pascal }}Stack } from '../lib/{{ pkg.name }}-stack';{% endif %}{% endfor %}
 const app = new cdk.App();
 
 // The environment label (from `appEnvironment` in cdk.json / --context).

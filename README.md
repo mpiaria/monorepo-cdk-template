@@ -16,7 +16,7 @@ The consumer of this template edits **`template.yaml`** (the list of packages:
 | Command | What it does |
 | --- | --- |
 | `pnpm render` | Re-renders root files + any missing fragment files from `template.yaml` |
-| `pnpm new <lib\|service> <name> [--description "…"] [--deps a,b]` | Appends a package to `template.yaml`, renders its fragment, and re-renders the list-driven root files (`infra/app.ts`, `infra/test/app.test.ts`, `tsconfig.json`, `README.md`) |
+| `pnpm new <lib\|service> <name> [--description "…"] [--deps a,b]` | Appends a package to `template.yaml`, renders its fragment, and re-renders the list-driven root files (`infra/bin/app.ts`, `infra/test/app.test.ts`, `tsconfig.json`, `README.md`) |
 
 Because the scripts and `.template/` tree are bundled into every consumer repo,
 `pnpm new` keeps working for the life of the generated project — the renderer
@@ -32,7 +32,7 @@ lives with the consumer, not in a remote tool.
     README.md.njk          #   list-driven: package table
     AGENTS.md, .gitignore, pnpm-workspace.yaml
     infra/
-      app.ts.njk           #   list-driven: instantiates one stack per service
+      bin/app.ts.njk       #   list-driven: instantiates one stack per service
       cdk.json             #   context key: appEnvironment (NOT "environment" — see below)
       test/app.test.ts.njk #   list-driven: one synth test per service stack
   fragments/

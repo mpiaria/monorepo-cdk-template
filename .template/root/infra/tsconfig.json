@@ -19,6 +19,6 @@
     "isolatedModules": true,
     "types": ["node"]
   },
-  "include": ["app.ts", "lib/**/*.ts"],
+  "include": ["bin/app.ts", "lib/**/*.ts"],
   "exclude": ["node_modules", "cdk.out"]
 }

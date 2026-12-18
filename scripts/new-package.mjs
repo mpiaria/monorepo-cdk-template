@@ -3,7 +3,7 @@
  * `pnpm new <lib|service> <name> [--description "…"] [--deps a,b]`
  *
  * Appends a package to template.yaml, renders its fragment into the monorepo,
- * and re-renders the list-driven root files (infra/app.ts,
+ * and re-renders the list-driven root files (infra/bin/app.ts,
  * infra/test/app.test.ts, tsconfig.json, README.md) so `for` loops pick up
  * the new package.
  *
@@ -89,7 +89,7 @@ if (type === 'service') {
 }
 
 // Re-render the list-driven root files against the full package list.
-const listDriven = ['infra/app.ts.njk', 'infra/test/app.test.ts.njk', 'tsconfig.json.njk', 'README.md.njk'];
+const listDriven = ['infra/bin/app.ts.njk', 'infra/test/app.test.ts.njk', 'tsconfig.json.njk', 'README.md.njk'];
 const context = { config, packages: config.packages };
 for (const rel of listDriven) {
   const out = path.join(repoRoot, rel.replace(/\.njk$/, ''));
